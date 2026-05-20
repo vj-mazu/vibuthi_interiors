@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   URBAN BRIQUES — Premium Interior Design
+   VIBHUTI INTERIORS — Premium Interior Design
    Design System & CSS
    ═══════════════════════════════════════════ */
 
@@ -102,10 +102,14 @@ a {
     height: 100%;
     background: var(--clr-dark);
     z-index: 10000;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js-ready #intro-splash {
+    display: flex;
 }
 
 #intro-splash.fade-out {
@@ -191,11 +195,12 @@ a {
 }
 
 #navbar.scrolled {
-    background: rgba(254, 252, 248, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(254, 252, 248, 0.85);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
     padding: 12px 0;
-    box-shadow: 0 2px 30px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.15);
 }
 
 .nav-container {
@@ -214,7 +219,7 @@ a {
     gap: 2px;
 }
 
-.logo-urban {
+.logo-main {
     font-family: var(--ff-heading);
     font-size: 1.5rem;
     font-weight: 700;
@@ -223,7 +228,7 @@ a {
     transition: color var(--transition-fast);
 }
 
-.logo-briques {
+.logo-sub {
     font-family: var(--ff-accent);
     font-size: 0.75rem;
     color: var(--clr-gold);
@@ -231,7 +236,7 @@ a {
     text-transform: uppercase;
 }
 
-#navbar.scrolled .logo-urban {
+#navbar.scrolled .logo-main {
     color: var(--clr-charcoal);
 }
 
@@ -400,13 +405,13 @@ a {
     background-size: cover;
     background-position: center;
     opacity: 0;
-    transform: scale(1.1);
-    transition: opacity 1.5s ease, transform 8s ease;
+    transform: scale(1.05);
+    transition: opacity 1.5s ease-in-out, transform 7s ease-out;
 }
 
 .hero-slide.active {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1.12);
 }
 
 .hero-overlay {
@@ -485,6 +490,30 @@ a {
     background: var(--clr-olive);
     color: white;
     border: 2px solid var(--clr-olive);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: none;
+}
+
+.btn-primary:hover::after {
+    left: 150%;
+    transition: left 0.8s ease-in-out;
 }
 
 .btn-primary:hover {
@@ -865,17 +894,21 @@ a {
 .portfolio-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, transparent 60%);
+    background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, rgba(26,26,26,0.4) 60%, transparent 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     padding: 32px;
     opacity: 0;
-    transition: opacity var(--transition-fast);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    transition: opacity var(--transition-fast), backdrop-filter var(--transition-fast), -webkit-backdrop-filter var(--transition-fast);
 }
 
 .portfolio-item:hover .portfolio-overlay {
     opacity: 1;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .portfolio-cat {
@@ -885,6 +918,9 @@ a {
     letter-spacing: 0.2em;
     text-transform: uppercase;
     margin-bottom: 8px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, opacity 0.5s ease 0.05s;
 }
 
 .portfolio-overlay h3 {
@@ -892,6 +928,15 @@ a {
     font-size: 1.4rem;
     color: white;
     font-weight: 600;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.5s ease 0.15s;
+}
+
+.portfolio-item:hover .portfolio-cat,
+.portfolio-item:hover .portfolio-overlay h3 {
+    transform: translateY(0);
+    opacity: 1;
 }
 
 /* ═══════════════════════════════════════════
@@ -1167,7 +1212,14 @@ a.contact-item:hover {
     font-family: var(--ff-body);
     font-size: 0.95rem;
     color: var(--clr-text);
-    transition: all var(--transition-fast); outline: none;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: rgba(200, 169, 110, 0.4);
 }
 
 .form-group input:focus,
@@ -1175,7 +1227,7 @@ a.contact-item:hover {
 .form-group textarea:focus {
     border-color: var(--clr-gold);
     background: white;
-    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 0 4px rgba(200, 169, 110, 0.15);
 }
 
 .submit-btn {
@@ -1187,6 +1239,30 @@ a.contact-item:hover {
     gap: 12px;
     font-weight: 700;
     margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: none;
+}
+
+.submit-btn:hover::after {
+    left: 150%;
+    transition: left 0.8s ease-in-out;
 }
 
 .submit-btn svg {
@@ -1255,7 +1331,7 @@ a.contact-item:hover {
     margin-bottom: 20px;
 }
 
-.footer-logo .logo-urban {
+.footer-logo .logo-main {
     font-size: 1.8rem;
     color: white;
 }
@@ -1575,11 +1651,11 @@ a.contact-item:hover {
         font-size: 1rem;
     }
 
-    .logo-urban {
+    .logo-main {
         font-size: 1.2rem;
     }
 
-    .logo-briques {
+    .logo-sub {
         font-size: 0.65rem;
     }
 
@@ -1698,7 +1774,7 @@ a.contact-item:hover {
         display: none; /* Hide button on very small screens to fit icons */
     }
 
-    .logo-urban {
+    .logo-main {
         font-size: 1.1rem;
     }
 
@@ -1738,13 +1814,9 @@ a.contact-item:hover {
     html { scroll-behavior: auto; }
 }
 
-/* GPU acceleration for animated elements */
-.hero-slide,
-.animate-on-scroll,
+/* GPU acceleration for key animated elements */
 .intro-word,
-.instagram-float,
-.portfolio-item img,
-.gallery-item img {
+.hero-slide.active {
     will-change: transform, opacity;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;

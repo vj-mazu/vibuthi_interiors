@@ -1,9 +1,10 @@
 /* ═══════════════════════════════════════════
-   URBAN BRIQUES — Premium Interior Design
+   VIBHUTI INTERIORS — Premium Interior Design
    JavaScript — Animations & Interactions
    ═══════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('js-ready');
 
     // ── INTRO SPLASH ANIMATION ──
     const splash = document.getElementById('intro-splash');
@@ -63,14 +64,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── HERO SLIDER ──
     const heroSlides = document.querySelectorAll('.hero-slide');
     let currentSlide = 0;
+    let sliderInterval;
 
     function nextSlide() {
+        if (heroSlides.length === 0) return;
         heroSlides[currentSlide].classList.remove('active');
         currentSlide = (currentSlide + 1) % heroSlides.length;
         heroSlides[currentSlide].classList.add('active');
     }
 
-    setInterval(nextSlide, 6000);
+    function startSlider() {
+        stopSlider();
+        sliderInterval = setInterval(nextSlide, 6000);
+    }
+
+    function stopSlider() {
+        if (sliderInterval) {
+            clearInterval(sliderInterval);
+        }
+    }
+
+    startSlider();
+
+    // Pause slider when page is in background to save CPU and battery
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopSlider();
+        } else {
+            startSlider();
+        }
+    });
 
 
     // ── NAVBAR SCROLL EFFECTS ──
@@ -89,20 +112,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Active nav link based on scroll position
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            const sectionHeight = section.offsetHeight;
-            const sectionId = section.getAttribute('id');
+        const isAtBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 100);
 
-            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
+        if (isAtBottom) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#contact') {
+                    link.classList.add('active');
+                }
+            });
+        } else {
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
     }
 
     window.addEventListener('scroll', handleNavScroll, { passive: true });
@@ -124,6 +158,14 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinksContainer.classList.remove('active');
         });
     });
+
+    // Reset mobile menu classes on screen width resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            hamburger.classList.remove('active');
+            navLinksContainer.classList.remove('active');
+        }
+    }, { passive: true });
 
 
     // ── SCROLL ANIMATIONS (Intersection Observer) ──
@@ -281,14 +323,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ── PARALLAX EFFECT ON HERO ──
+    // ── PARALLAX EFFECT ON HERO (throttled with rAF) ──
+    let ticking = false;
     window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        const heroContent = document.querySelector('.hero-content');
-        
-        if (scrollY < window.innerHeight && heroContent) {
-            heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
-            heroContent.style.opacity = 1 - (scrollY / window.innerHeight * 0.8);
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                const scrollY = window.scrollY;
+                const heroContent = document.querySelector('.hero-content');
+                if (scrollY < window.innerHeight && heroContent) {
+                    heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+                    heroContent.style.opacity = 1 - (scrollY / window.innerHeight * 0.8);
+                }
+                ticking = false;
+            });
+            ticking = true;
         }
     }, { passive: true });
 
